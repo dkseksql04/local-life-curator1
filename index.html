@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지역 에너지 자립화 PM | 로컬 분산 에너지 솔루션 코디네이터</title>
+    <style>
+        /* 전역 스타일 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 18px 45px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .cta-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* 공통 섹션 스타일 */
+        section {
+            padding: 80px 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 60px;
+            color: #2d3748;
+            font-weight: 700;
+        }
+
+        /* 문제 제시 섹션 */
+        .problem {
+            background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .problem-emoji {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .problem-card h3 {
+            font-size: 1.4em;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .problem-card p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* 솔루션 섹션 */
+        .solution {
+            background: white;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .solution-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .solution-emoji {
+            font-size: 70px;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .solution-card h3 {
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .solution-card p {
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        /* 서비스 섹션 */
+        .services {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .services .section-title {
+            color: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            color: #333;
+            padding: 35px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        }
+
+        .service-emoji {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5em;
+            color: #f5576c;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .service-detail-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .service-detail-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        /* 모달 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideDown 0.3s ease;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            float: right;
+            font-size: 35px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .modal-content h2 {
+            color: #f5576c;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .modal-content h3 {
+            color: #667eea;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .modal-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .modal-content li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .modal-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .modal-content .info-box {
+            background: #f6f8fb;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* 작동 방식 섹션 */
+        .how-it-works {
+            background: white;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .step h3 {
+            font-size: 1.4em;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .step p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .step::after {
+            content: '→';
+            position: absolute;
+            right: -30px;
+            top: 30px;
+            font-size: 40px;
+            color: #667eea;
+            opacity: 0.3;
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        /* 특장점 섹션 */
+        .features {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .feature-card:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-emoji {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            line-height: 1.7;
+        }
+
+        /* 가격 섹션 */
+        .pricing {
+            background: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            border: 3px solid #e9ecef;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .pricing-card:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .pricing-card.featured {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .pricing-emoji {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .pricing-card .price {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .pricing-card li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .pricing-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .pricing-card.featured li::before {
+            color: white;
+        }
+
+        .pricing-cta {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .pricing-card.featured .pricing-cta {
+            background: white;
+            color: #667eea;
+        }
+
+        .pricing-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* FAQ 섹션 */
+        .faq {
+            background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+        }
+
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1em;
+            color: #2d3748;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #f6f8fb;
+            color: #667eea;
+        }
+
+        .faq-question::before {
+            content: '❓';
+            margin-right: 15px;
+            font-size: 1.3em;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.8em;
+            font-weight: 300;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            padding: 0 30px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 30px 25px 30px;
+        }
+
+        /* 최종 CTA 섹션 */
+        .final-cta {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .final-cta h2 {
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .final-cta p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .final-cta-emoji {
+            font-size: 70px;
+            margin-bottom: 30px;
+        }
+
+        /* 푸터 */
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 60px 20px 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .footer-content p {
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .copyright {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.6;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #667eea;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .back-to-top:hover {
+            background: #764ba2;
+            transform: translateY(-5px);
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .hero p {
+                font-size: 1.1em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .steps {
+                flex-direction: column;
+            }
+
+            .step::after {
+                display: none;
+            }
+
+            .modal-content {
+                margin: 10% 10px;
+                padding: 30px 20px;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 히어로 섹션 -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-emoji">⚡🏢🌱</div>
+            <h1>지역 에너지 자립화 PM</h1>
+            <p>최첨단 분산 에너지 기술로 지역 시설의 에너지 비용 절감 및 안정성 확보<br>
+            로컬 분산 에너지 솔루션의 모든 것을 책임집니다</p>
+            <div class="cta-buttons">
+                <a href="#services" class="cta-button cta-primary">서비스 소개 보기 📋</a>
+                <a href="https://forms.gle/YOUR_FORM_LINK" target="_blank" class="cta-button cta-secondary">무료 상담 신청 💬</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 문제 제시 섹션 -->
+    <section class="problem" id="problem">
+        <div class="container">
+            <h2 class="section-title">왜 지역 에너지 자립화 PM이 필요한가요? 🤔</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-emoji">🌀</div>
+                    <h3>복잡한 도입 과정</h3>
+                    <p>분산 에너지 시스템 도입을 위한 기술 검토, 인허가, 설계, 시공까지 전 과정이 복잡하고 전문성이 요구됩니다. 어디서부터 시작해야 할지 막막합니다.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-emoji">💰</div>
+                    <h3>투자 불확실성</h3>
+                    <p>수억원 이상의 초기 투자가 필요하지만, 투자 회수 기간과 경제성에 대한 정확한 분석이 어려워 의사결정이 지연됩니다.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-emoji">⚠️</div>
+                    <h3>운영 안정성 우려</h3>
+                    <p>도입 후 안정적인 운영과 유지보수에 대한 전문 인력 부족으로 시스템 효율이 저하되거나 장애 대응이 지연될 수 있습니다.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-emoji">📜</div>
+                    <h3>규제 대응의 어려움</h3>
+                    <p>에너지 관련 법규와 지원 제도가 복잡하고 자주 변경되어, 적절한 인센티브를 받지 못하거나 규제 위반 리스크에 노출됩니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 솔루션 섹션 -->
+    <section class="solution" id="solution">
+        <div class="container">
+            <h2 class="section-title">지역 에너지 자립화 PM의 해결책 ✨</h2>
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <span class="solution-emoji">🔍</span>
+                    <h3>맞춤형 에너지 진단</h3>
+                    <p>귀사의 에너지 사용 패턴을 정밀 분석하고, 시설 특성에 최적화된 분산 에너지 솔루션을 설계합니다. 태양광, ESS, 열병합 발전 등 다양한 기술을 비교 검토하여 가장 효율적인 로드맵을 제시합니다.</p>
+                </div>
+                <div class="solution-card">
+                    <span class="solution-emoji">📊</span>
+                    <h3>투자 경제성 분석</h3>
+                    <p>초기 투자비용부터 운영비, 에너지 절감액, 정부 지원금까지 모든 요소를 고려한 상세한 경제성 분석을 제공합니다. 투자 회수 기간, IRR, NPV 등 명확한 지표로 투자 의사결정을 지원합니다.</p>
+                </div>
+                <div class="solution-card">
+                    <span class="solution-emoji">🎯</span>
+                    <h3>대덕특구 연계 실행</h3>
+                    <p>대덕특구 내 에너지 전문기업 및 연구기관과의 네트워크를 활용하여, 최신 기술 적용과 프로젝트 관리를 원스톱으로 지원합니다. 인허가부터 시공, 운영까지 전 과정을 책임집니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 서비스 소개 섹션 -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">제공 서비스 🎯</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-emoji">🔬</div>
+                    <h3>에너지 진단 및 평가</h3>
+                    <p>시설의 에너지 사용 현황을 정밀 분석하고 자립화 가능성을 평가합니다.</p>
+                    <button class="service-detail-btn" onclick="openModal('service1')">자세히 보기</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-emoji">🗺️</div>
+                    <h3>최적 로드맵 설계</h3>
+                    <p>단계별 에너지 자립화 계획을 수립하고 구체적인 실행 방안을 제시합니다.</p>
+                    <button class="service-detail-btn" onclick="openModal('service2')">자세히 보기</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-emoji">💼</div>
+                    <h3>투자 회수 컨설팅</h3>
+                    <p>경제성 분석과 재무 모델링으로 투자 타당성을 검증합니다.</p>
+                    <button class="service-detail-btn" onclick="openModal('service3')">자세히 보기</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-emoji">📋</div>
+                    <h3>규제 대응 지원</h3>
+                    <p>에너지 관련 법규 준수와 각종 지원 제도 활용을 전문적으로 지원합니다.</p>
+                    <button class="service-detail-btn" onclick="openModal('service4')">자세히 보기</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-emoji">🏗️</div>
+                    <h3>프로젝트 관리</h3>
+                    <p>설계부터 시공, 준공까지 전체 프로젝트를 체계적으로 관리합니다.</p>
+                    <button class="service-detail-btn" onclick="openModal('service5')">자세히 보기</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-emoji">🔗</div>
+                    <h3>대덕특구 네트워킹</h3>
+                    <p>대덕특구 내 에너지 전문기업 및 연구기관과의 협력을 중개합니다.</p>
+                    <button class="service-detail-btn" onclick="openModal('service6')">자세히 보기</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 모달 (서비스 상세 설명) -->
+    <div id="service1" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('service1')">&times;</span>
+            <h2>🔬 에너지 진단 및 평가</h2>
+            <p>귀사의 에너지 사용 현황을 과학적으로 분석하고, 에너지 자립화 가능성을 정밀하게 평가합니다.</p>
+            
+            <h3>서비스 내용</h3>
+            <ul>
+                <li>3년간 전력/열/가스 사용량 데이터 분석</li>
+                <li>시설별 에너지 소비 패턴 분석 (피크/오프피크)</li>
+                <li>건물 에너지 효율 등급 평가 및 개선점 도출</li>
+                <li>신재생에너지 잠재량 분석 (일조량, 설치 공간 등)</li>
+                <li>현장 실사 및 기술 검토</li>
+                <li>에너지 자립도 시뮬레이션</li>
+            </ul>
+
+            <div class="info-box">
+                <h3>⏱️ 소요 기간</h3>
+                <p>2-3주 (데이터 수집 1주 + 분석 및 보고서 작성 1-2주)</p>
+                
+                <h3>💰 예상 비용</h3>
+                <p>300만원 ~ 800만원 (시설 규모에 따라 변동)</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="service2" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('service2')">&times;</span>
+            <h2>🗺️ 최적 로드맵 설계</h2>
+            <p>진단 결과를 바탕으로 단계별 에너지 자립화 계획을 수립하고, 구체적인 실행 방안을 제시합니다.</p>
+            
+            <h3>서비스 내용</h3>
+            <ul>
+                <li>5-10년 단위 장기 에너지 자립화 로드맵 수립</li>
+                <li>기술별 우선순위 및 도입 시기 결정</li>
+                <li>태양광, ESS, 열병합, 지열 등 최적 기술 조합 제안</li>
+                <li>단계별 투자 규모 및 예상 효과 산정</li>
+                <li>보조금 및 금융 지원 프로그램 매칭</li>
+                <li>리스크 분석 및 대응 전략 수립</li>
+            </ul>
+
+            <div class="info-box">
+                <h3>⏱️ 소요 기간</h3>
+                <p>3-4주 (전략 수립 2주 + 검증 및 보완 1-2주)</p>
+                
+                <h3>💰 예상 비용</h3>
+                <p>500만원 ~ 1,500만원 (로드맵 복잡도에 따라 변동)</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="service3" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('service3')">&times;</span>
+            <h2>💼 투자 회수 컨설팅</h2>
+            <p>상세한 경제성 분석과 재무 모델링을 통해 투자 타당성을 검증하고, 최적의 투자 전략을 제시합니다.</p>
+            
+            <h3>서비스 내용</h3>
+            <ul>
+                <li>초기 투자비 상세 견적 (CAPEX 분석)</li>
+                <li>연간 운영비 및 유지보수 비용 산정 (OPEX 분석)</li>
+                <li>에너지 절감액 및 판매 수익 추정</li>
+                <li>투자 회수 기간(Payback Period) 계산</li>
+                <li>내부수익률(IRR), 순현재가치(NPV) 산출</li>
+                <li>정부 보조금 및 세제 혜택 반영</li>
+                <li>민감도 분석 및 시나리오별 수익성 검토</li>
+            </ul>
+
+            <div class="info-box">
+                <h3>⏱️ 소요 기간</h3>
+                <p>2-3주 (데이터 수집 및 모델링 1주 + 분석 및 검증 1-2주)</p>
+                
+                <h3>💰 예상 비용</h3>
+                <p>400만원 ~ 1,200만원 (분석 복잡도에 따라 변동)</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="service4" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('service4')">&times;</span>
+            <h2>📋 규제 대응 지원</h2>
+            <p>복잡한 에너지 관련 법규를 완벽하게 준수하고, 각종 지원 제도를 최대한 활용할 수 있도록 전문적으로 지원합니다.</p>
+            
+            <h3>서비스 내용</h3>
+            <ul>
+                <li>전기사업법, 신재생에너지법 등 관련 법규 검토</li>
+                <li>인허가 절차 대행 (발전사업 허가, 전력거래 등록 등)</li>
+                <li>정부 및 지자체 보조금 신청 대행</li>
+                <li>REC(신재생에너지 공급인증서) 거래 지원</li>
+                <li>한전 계통 연계 협의 지원</li>
+                <li>환경영향평가 및 건축 인허가 협의</li>
+                <li>법규 변경 모니터링 및 대응 전략 수립</li>
+            </ul>
+
+            <div class="info-box">
+                <h3>⏱️ 소요 기간</h3>
+                <p>프로젝트 전 기간 (초기 2-3개월 집중, 이후 상시 지원)</p>
+                
+                <h3>💰 예상 비용</h3>
+                <p>월 100만원 ~ 300만원 (컨설팅 범위에 따라 변동)</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="service5" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('service5')">&times;</span>
+            <h2>🏗️ 프로젝트 관리</h2>
+            <p>설계부터 시공, 준공까지 전체 프로젝트를 체계적으로 관리하여 성공적인 에너지 자립화를 실현합니다.</p>
+            
+            <h3>서비스 내용</h3>
+            <ul>
+                <li>사업자 선정 및 계약 협상 지원</li>
+                <li>설계 검토 및 VE(Value Engineering) 수행</li>
+                <li>시공 단계별 품질 관리 및 공정 모니터링</li>
+                <li>안전관리 및 리스크 대응</li>
+                <li>준공 검사 및 성능 시험 입회</li>
+                <li>사후관리 계획 수립 및 운영 매뉴얼 제공</li>
+                <li>정기 성과 분석 및 최적화 컨설팅</li>
+            </ul>
+
+            <div class="info-box">
+                <h3>⏱️ 소요 기간</h3>
+                <p>6-18개월 (프로젝트 규모에 따라 변동)</p>
+                
+                <h3>💰 예상 비용</h3>
+                <p>총 공사비의 5-10% (최소 1,000만원)</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="service6" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('service6')">&times;</span>
+            <h2>🔗 대덕특구 네트워킹</h2>
+            <p>대덕특구 내 에너지 전문기업 및 연구기관과의 협력을 중개하여, 최신 기술과 전문성을 프로젝트에 접목합니다.</p>
+            
+            <h3>서비스 내용</h3>
+            <ul>
+                <li>KAIST, ETRI, 한국에너지기술연구원 등 연구기관 협력</li>
+                <li>대덕특구 내 에너지 전문기업 매칭</li>
+                <li>최신 에너지 기술 정보 제공 및 기술 이전 지원</li>
+                <li>공동 R&D 프로젝트 기획 및 정부 과제 수주 지원</li>
+                <li>실증 사업 연계 및 테스트베드 활용</li>
+                <li>대덕특구 에너지 클러스터 네트워크 구축</li>
+                <li>정기 기술 세미나 및 워크숍 개최</li>
+            </ul>
+
+            <div class="info-box">
+                <h3>⏱️ 소요 기간</h3>
+                <p>프로젝트별 맞춤 지원 (초기 네트워킹 1-2개월)</p>
+                
+                <h3>💰 예상 비용</h3>
+                <p>월 50만원 ~ 200만원 (네트워킹 범위에 따라 변동)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 작동 방식 섹션 -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">이용 방법 🔄</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1️⃣</div>
+                    <h3>무료 상담 신청</h3>
+                    <p>온라인 폼 작성 또는 전화 상담으로 귀사의 에너지 현황과 목표를 공유해주세요.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2️⃣</div>
+                    <h3>현장 진단</h3>
+                    <p>전문가가 직접 방문하여 시설을 진단하고 데이터를 수집합니다. (2-3주)</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3️⃣</div>
+                    <h3>맞춤 제안</h3>
+                    <p>분석 결과를 바탕으로 최적의 로드맵과 투자 계획을 제시합니다.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4️⃣</div>
+                    <h3>실행 및 관리</h3>
+                    <p>프로젝트 전 과정을 체계적으로 관리하고 성공적인 에너지 자립화를 달성합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 특장점 섹션 -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">왜 저희를 선택해야 하나요? ⭐</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-emoji">🎓</div>
+                    <h3>전문성</h3>
+                    <p>에너지공학 석박사 출신 전문가와 20년 경력의 프로젝트 관리자가 직접 컨설팅합니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-emoji">🌐</div>
+                    <h3>대덕특구 네트워크</h3>
+                    <p>KAIST, ETRI 등 국내 최고 연구기관 및 에너지 전문기업과의 긴밀한 협력 관계를 보유하고 있습니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-emoji">📈</div>
+                    <h3>검증된 실적</h3>
+                    <p>대전 지역 대학 캠퍼스 3곳, 산업단지 기업 5곳의 에너지 자립화 프로젝트를 성공적으로 완수했습니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-emoji">💡</div>
+                    <h3>최신 기술 적용</h3>
+                    <p>AI 기반 에너지 관리 시스템, 차세대 ESS 등 최신 기술을 프로젝트에 적극 도입합니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-emoji">🤝</div>
+                    <h3>원스톱 서비스</h3>
+                    <p>진단부터 설계, 시공, 운영까지 모든 과정을 한 곳에서 해결할 수 있습니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-emoji">💚</div>
+                    <h3>지역 기여</h3>
+                    <p>대전·세종·충남 지역의 에너지 자립도 향상과 탄소 중립 실현에 기여합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 가격 섹션 -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">컨설팅 패키지 💼</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-emoji">🔍</div>
+                    <h3>기본 진단</h3>
+                    <div class="price">300만원~</div>
+                    <ul>
+                        <li>에너지 사용 현황 분석</li>
+                        <li>신재생 잠재량 평가</li>
+                        <li>기본 로드맵 제안</li>
+                        <li>투자 개략 추정</li>
+                        <li>보고서 제공</li>
+                    </ul>
+                    <a href="https://forms.gle/YOUR_FORM_LINK" target="_blank" class="pricing-cta">상담 신청</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-emoji">🎯</div>
+                    <h3>종합 컨설팅</h3>
+                    <div class="price">1,500만원~</div>
+                    <ul>
+                        <li>정밀 에너지 진단</li>
+                        <li>상세 로드맵 설계</li>
+                        <li>투자 경제성 분석</li>
+                        <li>규제 대응 지원</li>
+                        <li>사업자 선정 지원</li>
+                        <li>6개월 사후관리</li>
+                    </ul>
+                    <a href="https://forms.gle/YOUR_FORM_LINK" target="_blank" class="pricing-cta">인기 패키지</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-emoji">🏗️</div>
+                    <h3>프로젝트 PM</h3>
+                    <div class="price">공사비의<br>5-10%</div>
+                    <ul>
+                        <li>전체 프로세스 관리</li>
+                        <li>품질·공정·안전 관리</li>
+                        <li>대덕특구 네트워킹</li>
+                        <li>준공 후 성능 검증</li>
+                        <li>운영 최적화 지원</li>
+                        <li>1년 사후관리</li>
+                    </ul>
+                    <a href="https://forms.gle/YOUR_FORM_LINK" target="_blank" class="pricing-cta">문의하기</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ 섹션 -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title">자주 묻는 질문 ❓</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">에너지 자립화 프로젝트의 평균 투자 회수 기간은 얼마나 되나요?</div>
+                    <div class="faq-answer">
+                        시설 규모와 도입 기술에 따라 다르지만, 일반적으로 5-10년입니다. 정부 보조금을 활용하면 3-7년으로 단축 가능하며, 에너지 비용 상승률을 고려하면 실질적인 회수 기간은 더 짧아집니다.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">소규모 건물도 에너지 자립화가 가능한가요?</div>
+                    <div class="faq-answer">
+                        가능합니다. 다만 경제성을 고려하여 단계적 접근을 권장합니다. 우선 LED 조명, 고효율 설비 교체 등 투자 부담이 적은 방안부터 시작하고, 이후 태양광이나 ESS 도입을 검토하는 것이 효과적입니다.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">대덕특구와 연계하면 어떤 이점이 있나요?</div>
+                    <div class="faq-answer">
+                        대덕특구 내 KAIST, ETRI 등 연구기관의 최신 에너지 기술을 프로젝트에 적용할 수 있으며, 실증 사업이나 공동 R&D를 통해 정부 지원금을 받을 기회가 많습니다. 또한 지역 에너지 전문기업과의 협력으로 경쟁력 있는 가격에 고품질 서비스를 제공받을 수 있습니다.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">정부 보조금은 어떻게 신청하나요?</div>
+                    <div class="faq-answer">
+                        산업통상자원부, 환경부, 지자체 등에서 다양한 보조금 프로그램을 운영 중입니다. 저희가 귀사에 적합한 프로그램을 찾아 신청 절차 전반을 대행해드립니다. 보조금 규모는 프로젝트에 따라 수천만원에서 수억원까지 다양합니다.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">프로젝트 진행 중 문제가 발생하면 어떻게 하나요?</div>
+                    <div class="faq-answer">
+                        저희 PM이 전 과정을 모니터링하며, 문제 발생 시 즉시 대응합니다. 시공사, 기자재 업체, 한전 등 관계자 간 조율이 필요한 경우에도 저희가 중재하여 신속하게 해결합니다. 또한 정기적인 진행 상황 보고를 통해 투명하게 관리합니다.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">준공 후에도 지원이 가능한가요?</div>
+                    <div class="faq-answer">
+                        물론입니다. 준공 후 6개월-1년간 사후관리 서비스를 제공하며, 시스템 성능 모니터링, 운영 최적화 컨설팅, 유지보수 지원 등을 수행합니다. 장기 운영 컨설팅 계약도 가능합니다.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">상담 비용이 있나요?</div>
+                    <div class="faq-answer">
+                        초기 상담은 무료입니다. 1-2시간 정도의 미팅을 통해 귀사의 상황을 파악하고 대략적인 방향을 제안해드립니다. 이후 본격적인 컨설팅을 진행하실 경우에만 비용이 발생합니다.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 최종 CTA 섹션 -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="final-cta-emoji">⚡🌱🚀</div>
+            <h2>지금 바로 에너지 자립화를 시작하세요!</h2>
+            <p>대전·세종·충남 지역의 에너지 미래를 함께 만들어갑니다<br>
+            무료 상담으로 귀사만의 맞춤 솔루션을 확인하세요</p>
+            <div class="cta-buttons">
+                <a href="https://forms.gle/YOUR_FORM_LINK" target="_blank" class="cta-button cta-primary">무료 상담 신청하기 💬</a>
+                <a href="mailto:energy@example.com" class="cta-button cta-secondary">이메일 문의 📧</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="footer-content">
+            <h3>지역 에너지 자립화 PM</h3>
+            <p>로컬 분산 에너지 솔루션의 모든 것</p>
+            <div class="footer-links">
+                <a href="mailto:energy@example.com">📧 energy@example.com</a>
+                <a href="tel:042-123-4567">📞 042-123-4567</a>
+                <a href="#">💼 LinkedIn</a>
+                <a href="#">📘 Facebook</a>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 지역 에너지 자립화 PM. All rights reserved.</p>
+                <p>대전광역시 유성구 대덕대로 지원</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 맨 위로 버튼 -->
+    <div class="back-to-top" id="backToTop">
+        ↑
+    </div>
+
+    <script>
+        // 스크롤 애니메이션
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // 모달 제어
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // 모달 외부 클릭 시 닫기
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // FAQ 아코디언
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const wasActive = faqItem.classList.contains('active');
+                
+                // 모든 FAQ 닫기
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // 클릭한 항목만 열기 (이미 열려있었으면 닫기)
+                if (!wasActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // 맨 위로 버튼
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 부드러운 스크롤
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href !== '') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // 페이지 로드 시 히어로 섹션 애니메이션
+        window.addEventListener('load', () => {
+            document.querySelector('.hero').style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
